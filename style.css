@@ -1,0 +1,390 @@
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    --primary-color: #6a11cb;
+    --secondary-color: #2575fc;
+    --text-color: #ea5532;
+    /* Vermilion (朱色) */
+    --text-muted: #c0392b;
+    /* Darker red for muted text */
+    --danger-color: #ff4757;
+    --success-color: #2ed573;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Pop and stylish gradient: Soft yellow to pink/orange */
+    background: linear-gradient(135deg, #fff1eb 0%, #ace0f9 100%);
+    overflow: hidden;
+    position: relative;
+    color: var(--text-color);
+}
+
+/* Background Shapes */
+.background-shapes .shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    /* Less blur for more defined 'pop' shapes */
+    z-index: -1;
+    opacity: 0.6;
+    /* Subtler */
+    animation: float 15s infinite ease-in-out alternate;
+    /* Slower animation */
+}
+
+.shape-1 {
+    width: 500px;
+    height: 500px;
+    background: #ff9a9e;
+    /* Pinkish */
+    top: -100px;
+    left: -150px;
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    width: 400px;
+    height: 400px;
+    background: #a18cd1;
+    /* Purpleish */
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -5s;
+    animation-duration: 20s;
+}
+
+.shape-3 {
+    width: 300px;
+    height: 300px;
+    background: #fbc2eb;
+    /* Light pink */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.4;
+    animation-duration: 25s;
+}
+
+.shape-4 {
+    width: 200px;
+    height: 200px;
+    background: #84fab0;
+    /* Mint green for pop accent */
+    bottom: 10%;
+    left: 10%;
+    animation-delay: -10s;
+    animation-duration: 18s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+
+    100% {
+        transform: translate(40px, 60px) rotate(15deg) scale(1.1);
+    }
+}
+
+/* Glass Container */
+.container {
+    background: rgba(255, 255, 255, 0.4);
+    /* Increased opacity */
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(16px);
+    /* Increased blur */
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    width: 90%;
+    max-width: 500px;
+    padding: 2.5rem;
+    z-index: 10;
+    transition: transform 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.25);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-weight: 800;
+    color: #ea5532;
+    /* Changed to Vermilion explicitly */
+    text-shadow: 0 2px 10px rgba(234, 85, 50, 0.2);
+    font-size: 2.8rem;
+    letter-spacing: 1px;
+}
+
+#date-display {
+    color: rgba(234, 85, 50, 0.95);
+    /* Vermilion */
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+/* Input Group */
+.input-group {
+    display: flex;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+#todo-input {
+    flex-grow: 1;
+    background: rgba(255, 255, 255, 0.7);
+    /* whiter input */
+    border: 2px solid #ea5532;
+    /* Vermilion border */
+    outline: none;
+    padding: 1rem 1.5rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-color);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+#todo-input::placeholder {
+    color: rgba(234, 85, 50, 0.5);
+    /* Semi-transparent vermilion */
+    font-weight: 400;
+}
+
+#todo-input:focus {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: #c0392b;
+    box-shadow: 0 5px 15px rgba(234, 85, 50, 0.2);
+}
+
+#add-btn {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    bottom: 5px;
+    width: 48px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ea5532, #ff7675);
+    /* Vermilion gradient */
+    color: white;
+    cursor: pointer;
+    font-size: 1.3rem;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(234, 85, 50, 0.3);
+}
+
+#add-btn:hover {
+    transform: scale(1.1) rotate(90deg);
+}
+
+/* Filter Buttons */
+.filter-group {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.filter-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(234, 85, 50, 0.3);
+    color: #ea5532;
+    /* Vermilion text */
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-shadow: none;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: rgba(234, 85, 50, 0.1);
+    transform: translateY(-1px);
+}
+
+.filter-btn.active {
+    background: #ea5532;
+    /* Vermilion bg */
+    color: white;
+    box-shadow: 0 4px 10px rgba(234, 85, 50, 0.3);
+    border-color: transparent;
+}
+
+/* List Items */
+.todo-list {
+    list-style: none;
+    max-height: 450px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.todo-item {
+    background: rgba(255, 255, 255, 0.6);
+    /* More opaque */
+    margin-bottom: 0.8rem;
+    padding: 1.1rem;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 1px solid rgba(234, 85, 50, 0.2);
+    /* faint vermilion border */
+    animation: slideIn 0.3s ease forwards;
+    box-shadow: 0 2px 5px rgba(234, 85, 50, 0.05);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.todo-item:hover {
+    transform: translateX(3px) scale(1.01);
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 5px 15px rgba(234, 85, 50, 0.15);
+}
+
+.todo-item.completed {
+    opacity: 0.85;
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.todo-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-grow: 1;
+    cursor: pointer;
+}
+
+.check-circle {
+    min-width: 24px;
+    height: 24px;
+    border: 2px solid #ea5532;
+    /* Vermilion border */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.completed .check-circle {
+    background: #ea5532;
+    border-color: #ea5532;
+}
+
+.check-circle i {
+    font-size: 0.8rem;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.completed .check-circle i {
+    opacity: 1;
+}
+
+.todo-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    /* Bolder text */
+    color: var(--text-color);
+}
+
+.delete-btn {
+    background: rgba(255, 230, 230, 0.5);
+    border-radius: 8px;
+    border: none;
+    color: var(--danger-color);
+    cursor: pointer;
+    font-size: 1rem;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+    padding: 8px;
+    margin-left: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.todo-item:hover .delete-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    transform: scale(1.1);
+    background: #ff7675;
+    color: white;
+}
+
+/* Footer */
+.list-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(234, 85, 50, 0.3);
+    font-size: 0.95rem;
+    color: #ea5532;
+    /* Vermilion footer text */
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+#clear-completed {
+    background: transparent;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+#clear-completed:hover {
+    color: white;
+}
